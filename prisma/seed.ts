@@ -121,7 +121,7 @@ async function main() {
     },
   });
 
-  console.log("✅ Seed completo. Admin: admin@tanasbakery.com / Cambiar123!");
+  console.log("✅ Seed completo. Admin: admin@tanasbakery.com (cambia la clave inicial al entrar).");
 }
 
 main()

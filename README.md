@@ -13,11 +13,11 @@ Ver `docs/` y el Proyecto para la arquitectura (`ARCHITECTURE.md`) y los flujos 
 cp .env.example .env          # configura DATABASE_URL y AUTH_SECRET (npx auth secret)
 npm install
 npx prisma migrate deploy     # crea las tablas (migración inicial ya incluida)
-npm run db:seed               # empresa, roles, permisos, admin, IVA 15%, settings
+npm run db:seed               # empresa, roles, permisos, admin, IVA 0% (RIMPE), settings
 npm run dev                   # http://localhost:3000
 ```
 
-Admin de prueba (tras el seed): `admin@tanasbakery.com` / `Cambiar123!`
+Admin inicial (tras el seed): `admin@tanasbakery.com`. La clave inicial está en `prisma/seed.ts`; cámbiala en el primer inicio de sesión y nunca la publiques.
 
 ## Scripts
 - `npm run dev` · servidor de desarrollo
