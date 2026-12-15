@@ -15,6 +15,7 @@ export interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
   { label: "Panel", href: "/dashboard", requires: "dashboard:view" },
+  { label: "Aldea", href: "/aldea", requires: "dashboard:view" },
   { label: "Leads", href: "/leads", requires: "leads:read" },
   { label: "Clientes", href: "/clientes", requires: "customers:read" },
   { label: "Cotizaciones", href: "/cotizaciones", requires: "quotations:read" },
