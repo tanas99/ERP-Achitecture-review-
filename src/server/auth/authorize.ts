@@ -1,4 +1,3 @@
-import type { RequestContext } from "@/server/context";
 import { UnauthorizedError } from "@/modules/shared/domain/errors";
 import {
   ROLE_CAPABILITIES,
@@ -8,7 +7,7 @@ import {
 
 /** True if any of the context's roles grants the capability. Admin gets all. */
 export function can(
-  ctx: Pick<RequestContext, "roles">,
+  ctx: { readonly roles: readonly Role[] },
   capability: Capability,
 ): boolean {
   return ctx.roles.some((role: Role) => {
@@ -22,7 +21,7 @@ export function can(
  * missing. Call at the start of every write use case.
  */
 export function authorize(
-  ctx: Pick<RequestContext, "roles">,
+  ctx: { readonly roles: readonly Role[] },
   capability: Capability,
 ): void {
   if (!can(ctx, capability)) {

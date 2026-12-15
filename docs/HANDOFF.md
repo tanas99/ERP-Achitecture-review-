@@ -282,7 +282,7 @@ npm run db:seed
 npm run dev                   # http://localhost:3000
 npm run test                  # 25/25 unit tests
 ```
-Seed admin: `admin@tanasbakery.com` / `Cambiar123!` (change immediately).
+Seed admin: `admin@tanasbakery.com` (initial password in `prisma/seed.ts`; change it on first sign-in).
 
 ---
 

@@ -23,6 +23,14 @@ const config: Config = {
         "accent-foreground": "hsl(var(--accent-foreground))",
         destructive: "hsl(var(--destructive))",
         "destructive-foreground": "hsl(var(--destructive-foreground))",
+        // Official Tana's palette (Fairy Village Master Prompt §4.3).
+        tanas: {
+          fucsia: "#E5007D",
+          rosa: "#EC68A5",
+          oliva: "#A6B58A",
+          amarillo: "#F5DF80",
+          naranja: "#EBA477",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",

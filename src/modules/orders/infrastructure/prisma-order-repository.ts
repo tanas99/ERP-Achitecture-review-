@@ -45,6 +45,7 @@ export class PrismaOrderRepository implements OrderRepository {
       throw new DomainError("CONFLICT", "Esta cotización ya tiene un pedido.");
 
     const c = quote!.customer;
+    const customerId = quote!.customerId;
     return db.$transaction(async (tx) => {
       const last = await tx.order.findFirst({
         where: { companyId: ctx.companyId },
@@ -98,7 +99,7 @@ export class PrismaOrderRepository implements OrderRepository {
       await tx.customerTimelineEntry.create({
         data: {
           companyId: ctx.companyId,
-          customerId: quote!.customerId,
+          customerId,
           type: "PEDIDO",
           title: `Pedido #${number} creado`,
           createdById: ctx.userId,
