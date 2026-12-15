@@ -62,7 +62,7 @@ export function FairyVillage() {
         <div>
           <h1 className="text-2xl font-semibold">Tana&apos;s Fairy Village</h1>
           <p className="text-sm text-muted-foreground">
-            Prototipo visual · edificios y personajes provisionales · ningún agente está conectado todavía
+            Ilustraciones originales (versión 1) · ningún agente está conectado todavía
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2" role="toolbar" aria-label="Controles de la aldea">

@@ -21,3 +21,21 @@
 8. **Lint boundaries codified** (Etapa 0): a module may import its own layers,
    `shared/domain` is the shared kernel, and app routes may import a module's
    `ui` layer. Cross-module internals remain errors.
+
+## 2026-12-15 · Fase 3 (art v1)
+
+9. **Zero-cost art, written as SVG by code** (`scripts/fairy-village-art/`).
+   Owner's rule: no purchases, subscriptions, paid AI or credits. No third-party
+   assets are used, so there is no licence to track beyond our own
+   (`public/assets/fairy-village/LICENSE.md`).
+10. **Style:** storybook vector illustration (outlined, soft gradients, glowing
+    windows) in Tana's palette. Painterly textures like the owner's mood images
+    are beyond hand-written SVG; a later pass can repaint the background in
+    Krita (free) and drop it in as `backgrounds/village.webp`.
+11. **SVG shipped as-is** and rasterised by Pixi at load (background at 1×,
+    sprites at 2×). No build step, crisp sprites, small files (~0.5 MB total).
+12. **Animation is procedural** (wings, hovering, butterflies, fireflies,
+    flowers, leaves). It is decorative only and never signals an agent state;
+    it is disabled with `prefers-reduced-motion`.
+13. **Placeholders removed.** Buildings and characters now use the original
+    illustrations; the page says "Ilustraciones originales (versión 1)".

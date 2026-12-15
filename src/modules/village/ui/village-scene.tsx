@@ -1,12 +1,19 @@
 "use client";
 
 import { useEffect, useRef, type MutableRefObject } from "react";
-import { Application, type Container } from "pixi.js";
+import { Application, Container, Sprite } from "pixi.js";
 import { Viewport } from "pixi-viewport";
 import { VILLAGE_LOCATIONS, findLocation } from "../domain/locations";
 import { VILLAGE_CHARACTERS, currentStatus } from "../domain/characters";
 import { WORLD, type CharacterId, type LocationId } from "../domain/types";
-import { drawBuilding, drawCharacter, drawEnvironment, type Selectable } from "./draw";
+import {
+  GROUND_OFFSET,
+  ambientLife,
+  buildingNode,
+  characterNode,
+  loadVillageTextures,
+  type Selectable,
+} from "./draw";
 
 export type VillageSelection =
   | { kind: "location"; id: LocationId }
@@ -52,7 +59,7 @@ export default function VillageScene({ selection, onSelect, controls }: Props) {
     void (async () => {
       await app.init({
         resizeTo: host,
-        background: "#e4ecd3",
+        background: "#b9d394",
         antialias: true,
         autoDensity: true,
         resolution: Math.min(window.devicePixelRatio || 1, 2),
@@ -90,46 +97,61 @@ export default function VillageScene({ selection, onSelect, controls }: Props) {
         dragged = true;
       });
 
-      const plaza = findLocation("plaza").position;
-      viewport.addChild(drawEnvironment(VILLAGE_LOCATIONS, plaza));
+      const textures = await loadVillageTextures(VILLAGE_LOCATIONS, VILLAGE_CHARACTERS);
+      if (disposed) return;
+      viewport.addChild(new Sprite(textures.background));
+
+      // Buildings and characters share one layer sorted by their ground line,
+      // so whatever stands lower on the map is drawn in front.
+      const scene = new Container();
+      scene.sortableChildren = true;
+      const ambientLayer = new Container();
+      viewport.addChild(scene, ambientLayer);
 
       nodes.clear();
       for (const l of VILLAGE_LOCATIONS) {
-        const b = drawBuilding(l);
+        const b = buildingNode(l, textures.buildings[l.id]);
+        b.node.zIndex = b.node.y;
         b.node.on("pointerdown", () => {
           dragged = false;
         });
         b.node.on("pointertap", () => {
           if (!dragged) onSelectRef.current({ kind: "location", id: l.id });
         });
-        viewport.addChild(b.node);
+        scene.addChild(b.node);
         nodes.set(`location:${l.id}`, b);
       }
 
-      const wingGroups: Container[] = [];
+      const figures: { figure: Container; wings: Sprite; phase: number }[] = [];
       VILLAGE_CHARACTERS.forEach((c, i) => {
         const home = findLocation(c.home).position;
-        const at = { x: home.x + 190, y: home.y - 10 };
-        const ch = drawCharacter(c, i, currentStatus(c.id), at);
+        const at = { x: home.x + 205, y: home.y + GROUND_OFFSET - 6 };
+        const ch = characterNode(c, currentStatus(c.id), at, textures.bodies[c.id], textures.wings[c.id]);
+        ch.node.zIndex = ch.node.y + 1;
         ch.node.on("pointerdown", () => {
           dragged = false;
         });
         ch.node.on("pointertap", () => {
           if (!dragged) onSelectRef.current({ kind: "character", id: c.id });
         });
-        viewport.addChild(ch.node);
+        scene.addChild(ch.node);
         nodes.set(`character:${c.id}`, ch);
-        wingGroups.push(ch.wings);
+        figures.push({ figure: ch.figure, wings: ch.wings, phase: i * 0.9 });
       });
 
-      // Subtle ambient wing flutter (decorative only, not a status signal).
+      // Ambient motion (decorative only, never a status signal).
       if (!reduceMotion) {
+        const avoid = VILLAGE_LOCATIONS.map((l) => ({ x: l.position.x, y: l.position.y + GROUND_OFFSET - 100 }));
+        const life = ambientLife(ambientLayer, textures, avoid);
+        const wingScale = figures[0]?.wings.scale.y ?? 0.5;
         let t = 0;
         app.ticker.add((ticker) => {
           t += ticker.deltaMS / 1000;
-          wingGroups.forEach((w, i) => {
-            w.scale.x = 1 + Math.sin(t * 2.2 + i) * 0.06;
-          });
+          for (const f of figures) {
+            f.figure.y = Math.sin(t * 1.6 + f.phase) * 3 - 3;
+            f.wings.scale.x = wingScale * (0.86 + Math.abs(Math.sin(t * 2.6 + f.phase)) * 0.14);
+          }
+          life.update(t);
         });
       }
 

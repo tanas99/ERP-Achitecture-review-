@@ -1,36 +1,20 @@
-import { TANAS_PALETTE, type VillageCharacter } from "../domain/types";
+import type { VillageCharacter } from "../domain/types";
 
-/**
- * Simple SVG placeholder portrait, matching the shapes drawn on the map.
- * Replaced by the original illustrations in Fase 3.
- */
-export function CharacterPortrait({ character, size = 96 }: { character: VillageCharacter; size?: number }) {
-  const outfit = TANAS_PALETTE[character.outfit];
-  const wings = TANAS_PALETTE[character.wings];
-  const elf = character.kind !== "HADA";
+const ASSETS = "/assets/fairy-village/characters";
+
+/** Portrait built from the same original SVG illustration used on the map. */
+export function CharacterPortrait({ character, size = 112 }: { character: VillageCharacter; size?: number }) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 100 100"
+    <div
       role="img"
-      aria-label={`Ilustración provisional de ${character.name}`}
-      className="shrink-0 rounded-[var(--radius)] bg-[#e4ecd3]"
+      aria-label={`Ilustración de ${character.name}, ${character.title}`}
+      className="relative shrink-0 overflow-hidden rounded-[var(--radius)] bg-gradient-to-b from-[#fff6e0] to-[#d7e8bb]"
+      style={{ width: size, height: size * 1.15 }}
     >
-      <ellipse cx="34" cy="44" rx={elf ? 12 : 16} ry={elf ? 20 : 26} fill={wings} opacity="0.6" stroke="#6b3a52" strokeOpacity="0.5" />
-      <ellipse cx="66" cy="44" rx={elf ? 12 : 16} ry={elf ? 20 : 26} fill={wings} opacity="0.6" stroke="#6b3a52" strokeOpacity="0.5" />
-      <polygon points="34,88 50,52 66,88" fill={outfit} stroke="#6b3a52" strokeWidth="2" strokeLinejoin="round" />
-      {elf && (
-        <>
-          <polygon points="38,38 28,30 39,44" fill="#f6d3bd" stroke="#6b3a52" />
-          <polygon points="62,38 72,30 61,44" fill="#f6d3bd" stroke="#6b3a52" />
-        </>
-      )}
-      <circle cx="50" cy="38" r="13" fill="#f6d3bd" stroke="#6b3a52" strokeWidth="2" />
-      <ellipse cx="50" cy="28" rx="14" ry="7" fill="#7a3e2a" />
-      <text x="50" y="76" textAnchor="middle" fontSize="11" fontWeight="700" fill="#6b3a52">
-        {character.name.charAt(0)}
-      </text>
-    </svg>
+      {/* eslint-disable-next-line @next/next/no-img-element -- local SVG, no optimisation needed */}
+      <img src={`${ASSETS}/${character.id}-wings.svg`} alt="" className="absolute left-1/2 top-[14%] w-[118%] max-w-none -translate-x-1/2" />
+      {/* eslint-disable-next-line @next/next/no-img-element -- local SVG, no optimisation needed */}
+      <img src={`${ASSETS}/${character.id}.svg`} alt="" className="absolute bottom-0 left-1/2 h-full -translate-x-1/2" />
+    </div>
   );
 }

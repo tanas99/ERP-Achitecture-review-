@@ -7,8 +7,8 @@ import type {
 
 /**
  * The eight agents of the village (Master Prompt §6). Names are initial
- * proposals and will be editable from Configuración. These are PLACEHOLDERS:
- * final illustrations arrive in Fase 3, and no agent is connected yet.
+ * proposals and will be editable from Configuración. Their illustrations live
+ * in /public/assets/fairy-village/characters. No agent is connected yet.
  */
 export const VILLAGE_CHARACTERS: readonly VillageCharacter[] = [
   {

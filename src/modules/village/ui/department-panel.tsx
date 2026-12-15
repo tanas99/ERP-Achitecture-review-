@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { charactersAt, currentStatus } from "../domain/characters";
 import type { CharacterId, VillageLocation } from "../domain/types";
-import { PlaceholderBadge } from "./placeholder-badge";
 import { AgentStatusBadge } from "./status-badge";
 
 /**
@@ -21,10 +20,17 @@ export function DepartmentPanel({
   const residents = charactersAt(location.id);
   return (
     <div className="space-y-5">
-      <div className="space-y-1">
-        <h2 className="text-xl font-semibold">{location.name}</h2>
-        <p className="text-sm text-muted-foreground">{location.department}</p>
-        <PlaceholderBadge>Edificio provisional</PlaceholderBadge>
+      <div className="flex items-center gap-4">
+        {/* eslint-disable-next-line @next/next/no-img-element -- local SVG, no optimisation needed */}
+        <img
+          src={`/assets/fairy-village/buildings/${location.id}.svg`}
+          alt={`Ilustración de ${location.name}`}
+          className="h-24 w-24 shrink-0 rounded-[var(--radius)] bg-gradient-to-b from-[#fff6e0] to-[#d7e8bb]"
+        />
+        <div className="space-y-1">
+          <h2 className="text-xl font-semibold">{location.name}</h2>
+          <p className="text-sm text-muted-foreground">{location.department}</p>
+        </div>
       </div>
       <p className="text-sm">{location.description}</p>
 

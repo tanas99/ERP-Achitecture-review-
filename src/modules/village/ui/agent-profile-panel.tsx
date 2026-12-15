@@ -4,7 +4,6 @@ import { currentStatus } from "../domain/characters";
 import { findLocation } from "../domain/locations";
 import type { LocationId, VillageCharacter } from "../domain/types";
 import { CharacterPortrait } from "./character-portrait";
-import { PlaceholderBadge } from "./placeholder-badge";
 import { AgentStatusBadge } from "./status-badge";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -43,7 +42,6 @@ export function AgentProfilePanel({
           <p className="text-sm text-muted-foreground">{character.department}</p>
           <div className="flex flex-wrap gap-1.5 pt-1">
             <AgentStatusBadge status={status} />
-            <PlaceholderBadge>Personaje provisional</PlaceholderBadge>
           </div>
         </div>
       </div>

@@ -29,7 +29,7 @@ Later stages
 | `domain/characters.ts` | The eight agents (names editable later), `currentStatus()` |
 | `domain/village.test.ts` | Config invariants (ids, bounds, palette, no fake activity) |
 | `ui/village-scene.tsx` | Pixi app + camera (drag, wheel, pinch, focus, fit) |
-| `ui/draw.ts` | Placeholder vector drawings, tagged PLACEHOLDER |
+| `ui/draw.ts` | Loads the SVG art as textures, builds building/character nodes, ambient life |
 | `ui/fairy-village.tsx` | Root client component: toolbar, map/list, side panel |
 | `ui/agent-profile-panel.tsx` | Agent profile with honest empty states and disabled chat |
 | `ui/department-panel.tsx` | Zone panel: residents, ERP shortcuts |
@@ -39,6 +39,6 @@ Later stages
 
 - `currentStatus()` returns `DESCONECTADO` until the agent engine exists. The map
   must never show an agent working without a real execution.
-- Placeholders are labelled as such on the map and in the panels.
+- Art lives in `public/assets/fairy-village/` and is regenerated with `node scripts/fairy-village-art/build.mjs`.
 - No example figures are shown as real data.
 - Agents will act only through existing use cases, which call `authorize()`.
