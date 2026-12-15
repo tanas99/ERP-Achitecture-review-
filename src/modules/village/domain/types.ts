@@ -65,10 +65,10 @@ export interface VillageLocation {
   description: string;
   /** Existing ERP routes this zone relates to (shown as shortcuts). */
   erpLinks: { label: string; href: string }[];
-  /** Centre of the building on the world map, in world pixels. */
+  /** Centre of the building as painted in the village background, in world pixels. */
   position: Point;
-  roof: PaletteColor;
-  walls: PaletteColor;
+  /** Half-width and half-height of the clickable area around `position`. */
+  hotspot: { rx: number; ry: number };
 }
 
 export interface VillageCharacter {
@@ -85,9 +85,9 @@ export interface VillageCharacter {
   /** Things the agent must never do without the owner's approval. */
   requiresApproval: string[];
   home: LocationId;
-  outfit: PaletteColor;
-  wings: PaletteColor;
+  /** Where the character's feet stand on the painted village, in world pixels. */
+  spot: Point;
 }
 
-/** World size of the map, in world pixels. */
-export const WORLD = { width: 2400, height: 1600 } as const;
+/** World size: the painted village background is 2720×1536 pixels. */
+export const WORLD = { width: 2720, height: 1536 } as const;

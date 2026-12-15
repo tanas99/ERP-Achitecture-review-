@@ -6,7 +6,7 @@ import {
   charactersAt,
   currentStatus,
 } from "./characters";
-import { TANAS_PALETTE, WORLD } from "./types";
+import { WORLD } from "./types";
 
 describe("village config", () => {
   it("has the ten zones of the Master Prompt, with unique ids", () => {
@@ -27,8 +27,11 @@ describe("village config", () => {
     for (const a of VILLAGE_LOCATIONS) {
       for (const b of VILLAGE_LOCATIONS) {
         if (a.id === b.id) continue;
-        const d = Math.hypot(a.position.x - b.position.x, a.position.y - b.position.y);
-        expect(d, `${a.id} vs ${b.id}`).toBeGreaterThan(300);
+        const d = Math.hypot(
+          a.position.x - b.position.x,
+          a.position.y - b.position.y,
+        );
+        expect(d, `${a.id} vs ${b.id}`).toBeGreaterThan(250);
       }
     }
   });
@@ -42,15 +45,12 @@ describe("village config", () => {
     expect(charactersAt("sala-reuniones")).toHaveLength(0);
   });
 
-  it("only uses colours from the official palette", () => {
-    const colours = Object.keys(TANAS_PALETTE);
-    for (const l of VILLAGE_LOCATIONS) {
-      expect(colours).toContain(l.roof);
-      expect(colours).toContain(l.walls);
-    }
+  it("keeps every agent inside the painted village", () => {
     for (const c of VILLAGE_CHARACTERS) {
-      expect(colours).toContain(c.outfit);
-      expect(colours).toContain(c.wings);
+      expect(c.spot.x).toBeGreaterThan(100);
+      expect(c.spot.x).toBeLessThan(WORLD.width - 100);
+      expect(c.spot.y).toBeGreaterThan(200);
+      expect(c.spot.y).toBeLessThan(WORLD.height - 20);
     }
   });
 

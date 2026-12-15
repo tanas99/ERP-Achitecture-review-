@@ -4,14 +4,19 @@ import { useEffect, useRef, type MutableRefObject } from "react";
 import { Application, Container, Sprite } from "pixi.js";
 import { Viewport } from "pixi-viewport";
 import { VILLAGE_LOCATIONS, findLocation } from "../domain/locations";
-import { VILLAGE_CHARACTERS, currentStatus } from "../domain/characters";
+import {
+  VILLAGE_CHARACTERS,
+  currentStatus,
+  findCharacter,
+} from "../domain/characters";
 import { WORLD, type CharacterId, type LocationId } from "../domain/types";
 import {
-  GROUND_OFFSET,
-  ambientLife,
-  buildingNode,
+  LANTERNS,
+  ambientLight,
+  buildingHotspot,
   characterNode,
   loadVillageTextures,
+  type CharacterNode,
   type Selectable,
 } from "./draw";
 
@@ -26,6 +31,7 @@ export interface VillageControls {
   zoomOut(): void;
   showAll(): void;
   focus(location: LocationId): void;
+  focusCharacter(id: CharacterId): void;
 }
 
 interface Props {
@@ -34,18 +40,21 @@ interface Props {
   controls: MutableRefObject<VillageControls | null>;
 }
 
-const MAX_SCALE = 2;
-const FOCUS_SCALE = 1.1;
+const MAX_SCALE = 2.2;
+/** Zoom used when flying to a building or an agent, relative to "cover". */
+const FOCUS_ZOOM = 1.7;
 
 /**
- * The 2D village (PixiJS 8 + pixi-viewport). It only DRAWS and reports clicks:
- * no business rules and no data access live here (Master Prompt §11).
+ * The painted 2D village (PixiJS 8 + pixi-viewport). It only DRAWS and reports
+ * clicks: no business rules and no data access live here (Master Prompt §11).
  */
 export default function VillageScene({ selection, onSelect, controls }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
   const nodesRef = useRef(new Map<string, Selectable>());
+  const selectionRef = useRef(selection);
+  selectionRef.current = selection;
 
   useEffect(() => {
     const host = hostRef.current;
@@ -54,12 +63,14 @@ export default function VillageScene({ selection, onSelect, controls }: Props) {
     let disposed = false;
     let observer: ResizeObserver | undefined;
     const app = new Application();
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
     void (async () => {
       await app.init({
         resizeTo: host,
-        background: "#b9d394",
+        background: "#e9dcc0",
         antialias: true,
         autoDensity: true,
         resolution: Math.min(window.devicePixelRatio || 1, 2),
@@ -80,15 +91,26 @@ export default function VillageScene({ selection, onSelect, controls }: Props) {
       });
       app.stage.addChild(viewport as unknown as Container);
 
-      const fitScale = () =>
-        Math.min(viewport.screenWidth / WORLD.width, viewport.screenHeight / WORLD.height);
+      // "Cover": the painting always fills the whole frame, with no empty bands.
+      const coverScale = () =>
+        Math.max(
+          viewport.screenWidth / WORLD.width,
+          viewport.screenHeight / WORLD.height,
+        );
       const applyClamp = () => {
-        viewport.clampZoom({ minScale: fitScale(), maxScale: MAX_SCALE });
+        viewport.clampZoom({
+          minScale: coverScale(),
+          maxScale: coverScale() * MAX_SCALE,
+        });
         viewport.clamp({ direction: "all", underflow: "center" });
       };
-      viewport.drag().pinch().wheel({ smooth: 6 }).decelerate({ friction: 0.92 });
+      viewport
+        .drag()
+        .pinch()
+        .wheel({ smooth: 6 })
+        .decelerate({ friction: 0.92 });
       applyClamp();
-      viewport.setZoom(fitScale(), true);
+      viewport.setZoom(coverScale(), true);
       viewport.moveCenter(WORLD.width / 2, WORLD.height / 2);
 
       // A drag must not count as a click on a building or a character.
@@ -97,63 +119,78 @@ export default function VillageScene({ selection, onSelect, controls }: Props) {
         dragged = true;
       });
 
-      const textures = await loadVillageTextures(VILLAGE_LOCATIONS, VILLAGE_CHARACTERS);
+      const textures = await loadVillageTextures(VILLAGE_CHARACTERS);
       if (disposed) return;
       viewport.addChild(new Sprite(textures.background));
 
-      // Buildings and characters share one layer sorted by their ground line,
-      // so whatever stands lower on the map is drawn in front.
-      const scene = new Container();
-      scene.sortableChildren = true;
+      const hotspots = new Container();
       const ambientLayer = new Container();
-      viewport.addChild(scene, ambientLayer);
+      const people = new Container();
+      people.sortableChildren = true;
+      viewport.addChild(hotspots, ambientLayer, people);
+
+      const wire = (key: string, item: Selectable, select: () => void) => {
+        item.node.on("pointerdown", () => {
+          dragged = false;
+        });
+        item.node.on("pointerover", () => item.setHover(true));
+        item.node.on("pointerout", () => item.setHover(false));
+        item.node.on("pointertap", () => {
+          if (!dragged) select();
+        });
+        nodes.set(key, item);
+      };
 
       nodes.clear();
       for (const l of VILLAGE_LOCATIONS) {
-        const b = buildingNode(l, textures.buildings[l.id]);
-        b.node.zIndex = b.node.y;
-        b.node.on("pointerdown", () => {
-          dragged = false;
-        });
-        b.node.on("pointertap", () => {
-          if (!dragged) onSelectRef.current({ kind: "location", id: l.id });
-        });
-        scene.addChild(b.node);
-        nodes.set(`location:${l.id}`, b);
+        const h = buildingHotspot(l, textures.glow);
+        hotspots.addChild(h.node);
+        wire(`location:${l.id}`, h, () =>
+          onSelectRef.current({ kind: "location", id: l.id }),
+        );
       }
 
-      const figures: { figure: Container; wings: Sprite; phase: number }[] = [];
+      const figures: { item: CharacterNode; phase: number }[] = [];
       VILLAGE_CHARACTERS.forEach((c, i) => {
-        const home = findLocation(c.home).position;
-        const at = { x: home.x + 205, y: home.y + GROUND_OFFSET - 6 };
-        const ch = characterNode(c, currentStatus(c.id), at, textures.bodies[c.id], textures.wings[c.id]);
-        ch.node.zIndex = ch.node.y + 1;
-        ch.node.on("pointerdown", () => {
-          dragged = false;
-        });
-        ch.node.on("pointertap", () => {
-          if (!dragged) onSelectRef.current({ kind: "character", id: c.id });
-        });
-        scene.addChild(ch.node);
-        nodes.set(`character:${c.id}`, ch);
-        figures.push({ figure: ch.figure, wings: ch.wings, phase: i * 0.9 });
+        const ch = characterNode(
+          c,
+          currentStatus(c.id),
+          textures.bodies[c.id],
+          textures.glow,
+        );
+        ch.node.zIndex = ch.node.y;
+        people.addChild(ch.node);
+        wire(`character:${c.id}`, ch, () =>
+          onSelectRef.current({ kind: "character", id: c.id }),
+        );
+        figures.push({ item: ch, phase: i * 0.9 });
       });
 
-      // Ambient motion (decorative only, never a status signal).
-      if (!reduceMotion) {
-        const avoid = VILLAGE_LOCATIONS.map((l) => ({ x: l.position.x, y: l.position.y + GROUND_OFFSET - 100 }));
-        const life = ambientLife(ambientLayer, textures, avoid);
-        const wingScale = figures[0]?.wings.scale.y ?? 0.5;
-        let t = 0;
-        app.ticker.add((ticker) => {
-          t += ticker.deltaMS / 1000;
-          for (const f of figures) {
-            f.figure.y = Math.sin(t * 1.6 + f.phase) * 3 - 3;
-            f.wings.scale.x = wingScale * (0.86 + Math.abs(Math.sin(t * 2.6 + f.phase)) * 0.14);
-          }
-          life.update(t);
-        });
-      }
+      // Reflect a selection made before the scene finished loading.
+      const initial = selectionRef.current;
+      if (initial)
+        nodes.get(`${initial.kind}:${initial.id}`)?.setSelected(true);
+
+      const life = reduceMotion
+        ? null
+        : ambientLight(ambientLayer, textures.glow, LANTERNS);
+      let t = 0;
+      app.ticker.add((ticker) => {
+        const dt = ticker.deltaMS / 1000;
+        t += dt;
+        for (const n of nodes.values()) n.update(dt);
+        if (reduceMotion) return;
+        // Painted agents breathe and float a little; decorative only.
+        for (const { item, phase } of figures) {
+          item.figure.y = Math.sin(t * 1.4 + phase) * 4 - 4;
+          item.figure.scale.set(
+            item.baseScale * (1 + Math.sin(t * 1.4 + phase + 1) * 0.008),
+            item.baseScale * (1 + Math.sin(t * 1.4 + phase) * 0.012),
+          );
+          item.figure.skew.x = Math.sin(t * 0.9 + phase) * 0.012;
+        }
+        life?.update(t);
+      });
 
       const animate = (position: { x: number; y: number }, scale: number) => {
         if (reduceMotion) {
@@ -161,19 +198,45 @@ export default function VillageScene({ selection, onSelect, controls }: Props) {
           viewport.moveCenter(position.x, position.y);
           return;
         }
-        viewport.animate({ position, scale, time: 450, ease: "easeInOutSine", removeOnInterrupt: true });
+        viewport.animate({
+          position,
+          scale,
+          time: 550,
+          ease: "easeInOutSine",
+          removeOnInterrupt: true,
+        });
       };
-      const clampScale = (s: number) => Math.max(fitScale(), Math.min(MAX_SCALE, s));
+      const clampScale = (s: number) =>
+        Math.max(coverScale(), Math.min(coverScale() * MAX_SCALE, s));
 
       controls.current = {
-        zoomIn: () => animate(viewport.center, clampScale(viewport.scale.x * 1.35)),
-        zoomOut: () => animate(viewport.center, clampScale(viewport.scale.x / 1.35)),
-        showAll: () => animate({ x: WORLD.width / 2, y: WORLD.height / 2 }, fitScale()),
-        focus: (id) => animate(findLocation(id).position, clampScale(FOCUS_SCALE)),
+        zoomIn: () =>
+          animate(viewport.center, clampScale(viewport.scale.x * 1.35)),
+        zoomOut: () =>
+          animate(viewport.center, clampScale(viewport.scale.x / 1.35)),
+        showAll: () =>
+          animate({ x: WORLD.width / 2, y: WORLD.height / 2 }, coverScale()),
+        focus: (id) =>
+          animate(
+            findLocation(id).position,
+            clampScale(coverScale() * FOCUS_ZOOM),
+          ),
+        focusCharacter: (id) => {
+          const { spot } = findCharacter(id);
+          animate(
+            { x: spot.x, y: spot.y - 110 },
+            clampScale(coverScale() * FOCUS_ZOOM),
+          );
+        },
       };
 
       observer = new ResizeObserver(() => {
-        viewport.resize(host.clientWidth, host.clientHeight, WORLD.width, WORLD.height);
+        viewport.resize(
+          host.clientWidth,
+          host.clientHeight,
+          WORLD.width,
+          WORLD.height,
+        );
         applyClamp();
       });
       observer.observe(host);
@@ -191,7 +254,7 @@ export default function VillageScene({ selection, onSelect, controls }: Props) {
   // Reflect the React selection on the map.
   useEffect(() => {
     const key = selection ? `${selection.kind}:${selection.id}` : null;
-    for (const [k, n] of nodesRef.current) n.highlight.visible = k === key;
+    for (const [k, n] of nodesRef.current) n.setSelected(k === key);
   }, [selection]);
 
   return <div ref={hostRef} className="absolute inset-0 touch-none" />;

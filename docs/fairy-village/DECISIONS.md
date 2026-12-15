@@ -39,3 +39,22 @@
     it is disabled with `prefers-reduced-motion`.
 13. **Placeholders removed.** Buildings and characters now use the original
     illustrations; the page says "Ilustraciones originales (versión 1)".
+
+## 2026-12-15 · Fase 3 (art v2, painted storybook)
+
+14. **Art v1 rejected by the owner** ("children's map of vector icons"). The SVG
+    art and `scripts/fairy-village-art/` were removed.
+15. **Painted with Higgsfield (Seedream 5.5)** on the owner's existing Plus plan.
+    The owner authorised spending only the 60 credits already in the account;
+    nothing was bought or upgraded. ~31.5 credits were used. The owner holds the
+    rights to the outputs (commercial use allowed). Characters are original;
+    the owner's reference image was used only as mood.
+16. **One painting is the village.** All ten buildings are painted into a single
+    2720×1536 background; buildings are invisible hotspots that glow and show
+    their name on hover. The camera uses "cover" so the painting always fills
+    the frame. Agents are separate painted figures with transparent background.
+17. **Labels only on interaction**, controls float discreetly over the
+    painting, and the side panel shows the painted building or agent.
+18. **Animation stays procedural and decorative** (breathing/floating agents,
+    fireflies, light motes, lantern glow), disabled with `prefers-reduced-motion`.
+

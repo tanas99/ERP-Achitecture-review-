@@ -39,6 +39,6 @@ Later stages
 
 - `currentStatus()` returns `DESCONECTADO` until the agent engine exists. The map
   must never show an agent working without a real execution.
-- Art lives in `public/assets/fairy-village/` and is regenerated with `node scripts/fairy-village-art/build.mjs`.
+- Painted art lives in `public/assets/fairy-village/painted/` (see its LICENSE.md). Building hotspots and agent spots are coordinates on the 2720×1536 painting, in `domain/locations.ts` and `domain/characters.ts`.
 - No example figures are shown as real data.
 - Agents will act only through existing use cases, which call `authorize()`.

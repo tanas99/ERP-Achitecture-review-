@@ -7,8 +7,9 @@ import type {
 
 /**
  * The eight agents of the village (Master Prompt §6). Names are initial
- * proposals and will be editable from Configuración. Their illustrations live
- * in /public/assets/fairy-village/characters. No agent is connected yet.
+ * proposals and will be editable from Configuración. Their painted
+ * illustrations live in /public/assets/fairy-village/painted/characters.
+ * `spot` is where each one stands on the village. No agent is connected yet.
  */
 export const VILLAGE_CHARACTERS: readonly VillageCharacter[] = [
   {
@@ -17,17 +18,23 @@ export const VILLAGE_CHARACTERS: readonly VillageCharacter[] = [
     title: "Hada de Dirección General",
     department: "Dirección General",
     kind: "HADA",
-    personality: "Serena y organizada; ve el panorama completo y pone prioridades.",
+    personality:
+      "Serena y organizada; ve el panorama completo y pone prioridades.",
     responsibilities: [
       "Coordinar a los demás agentes",
       "Preparar el informe ejecutivo diario",
       "Detectar tareas atrasadas o bloqueadas",
     ],
-    plannedTools: ["Leer el panel", "Leer pedidos y producción", "Crear tareas para otros agentes"],
-    requiresApproval: ["Cualquier acción fuera de sus herramientas autorizadas"],
+    plannedTools: [
+      "Leer el panel",
+      "Leer pedidos y producción",
+      "Crear tareas para otros agentes",
+    ],
+    requiresApproval: [
+      "Cualquier acción fuera de sus herramientas autorizadas",
+    ],
     home: "castillo",
-    outfit: "fucsia",
-    wings: "rosa",
+    spot: { x: 1380, y: 540 },
   },
   {
     id: "sofia",
@@ -41,11 +48,17 @@ export const VILLAGE_CHARACTERS: readonly VillageCharacter[] = [
       "Preparar cotizaciones con precios autorizados",
       "Dar seguimiento a pedidos sin confirmar",
     ],
-    plannedTools: ["Leer clientes y leads", "Leer cotizaciones", "Preparar borradores de cotización"],
-    requiresApproval: ["Descuentos o precios fuera de los límites", "Enviar mensajes a clientes"],
+    plannedTools: [
+      "Leer clientes y leads",
+      "Leer cotizaciones",
+      "Preparar borradores de cotización",
+    ],
+    requiresApproval: [
+      "Descuentos o precios fuera de los límites",
+      "Enviar mensajes a clientes",
+    ],
     home: "mercado",
-    outfit: "rosa",
-    wings: "amarillo",
+    spot: { x: 680, y: 590 },
   },
   {
     id: "tomas",
@@ -60,10 +73,11 @@ export const VILLAGE_CHARACTERS: readonly VillageCharacter[] = [
       "Preparar el flujo de caja",
     ],
     plannedTools: ["Leer pagos y saldos", "Preparar reportes financieros"],
-    requiresApproval: ["Pagos, transferencias o movimientos bancarios (nunca los ejecuta)"],
+    requiresApproval: [
+      "Pagos, transferencias o movimientos bancarios (nunca los ejecuta)",
+    ],
     home: "tesoreria",
-    outfit: "naranja",
-    wings: "amarillo",
+    spot: { x: 2110, y: 870 },
   },
   {
     id: "amelia",
@@ -80,8 +94,7 @@ export const VILLAGE_CHARACTERS: readonly VillageCharacter[] = [
     plannedTools: ["Leer pedidos confirmados", "Leer el tablero de producción"],
     requiresApproval: ["Cambiar recetas oficiales"],
     home: "panaderia",
-    outfit: "amarillo",
-    wings: "rosa",
+    spot: { x: 1940, y: 1250 },
   },
   {
     id: "mateo",
@@ -98,8 +111,7 @@ export const VILLAGE_CHARACTERS: readonly VillageCharacter[] = [
     plannedTools: ["Leer inventario (cuando el módulo esté en el código)"],
     requiresApproval: ["Confirmar compras o comprometer dinero"],
     home: "jardin",
-    outfit: "oliva",
-    wings: "amarillo",
+    spot: { x: 1450, y: 1380 },
   },
   {
     id: "luna",
@@ -114,10 +126,12 @@ export const VILLAGE_CHARACTERS: readonly VillageCharacter[] = [
       "Analizar métricas de Instagram y Meta Ads",
     ],
     plannedTools: ["Leer leads por origen", "Preparar borradores de contenido"],
-    requiresApproval: ["Publicar contenido", "Cambiar presupuestos de anuncios"],
+    requiresApproval: [
+      "Publicar contenido",
+      "Cambiar presupuestos de anuncios",
+    ],
     home: "estudio",
-    outfit: "fucsia",
-    wings: "naranja",
+    spot: { x: 800, y: 1250 },
   },
   {
     id: "valentina",
@@ -132,10 +146,11 @@ export const VILLAGE_CHARACTERS: readonly VillageCharacter[] = [
       "Registrar tareas asignadas",
     ],
     plannedTools: ["Leer horarios (por construir)"],
-    requiresApproval: ["Contratar, despedir, sancionar o cambiar salarios (nunca lo decide sola)"],
+    requiresApproval: [
+      "Contratar, despedir, sancionar o cambiar salarios (nunca lo decide sola)",
+    ],
     home: "casa-equipo",
-    outfit: "naranja",
-    wings: "rosa",
+    spot: { x: 740, y: 850 },
   },
   {
     id: "marina",
@@ -152,8 +167,7 @@ export const VILLAGE_CHARACTERS: readonly VillageCharacter[] = [
     plannedTools: ["Leer el calendario de entregas"],
     requiresApproval: ["Enviar correos o invitaciones en tu nombre"],
     home: "casa-administracion",
-    outfit: "oliva",
-    wings: "rosa",
+    spot: { x: 1770, y: 780 },
   },
 ];
 

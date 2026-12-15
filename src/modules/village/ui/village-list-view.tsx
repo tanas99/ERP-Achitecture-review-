@@ -3,6 +3,7 @@
 import { charactersAt, currentStatus } from "../domain/characters";
 import { VILLAGE_LOCATIONS } from "../domain/locations";
 import type { CharacterId, LocationId } from "../domain/types";
+import { buildingArt } from "./art";
 import { AgentStatusBadge } from "./status-badge";
 
 /**
@@ -19,15 +20,22 @@ export function VillageListView({
   return (
     <ul className="grid gap-3 p-3 sm:grid-cols-2">
       {VILLAGE_LOCATIONS.map((l) => (
-        <li key={l.id} className="rounded-[var(--radius)] border border-border bg-card p-4">
+        <li
+          key={l.id}
+          className="rounded-2xl border border-[#c9a46a]/50 bg-[#fff8ec] p-4"
+        >
           <button
             type="button"
             onClick={() => onOpenLocation(l.id)}
-            className="text-left font-semibold hover:underline"
+            className="flex w-full items-center gap-3 text-left"
           >
-            {l.name}
+            {/* eslint-disable-next-line @next/next/no-img-element -- local optimised art */}
+            <img src={buildingArt(l.id)} alt="" className="h-16 w-16 shrink-0 object-contain" />
+            <span>
+              <span className="block font-serif text-lg font-semibold hover:underline">{l.name}</span>
+              <span className="block text-sm text-muted-foreground">{l.department}</span>
+            </span>
           </button>
-          <p className="text-sm text-muted-foreground">{l.department}</p>
           {charactersAt(l.id).map((c) => (
             <button
               key={c.id}

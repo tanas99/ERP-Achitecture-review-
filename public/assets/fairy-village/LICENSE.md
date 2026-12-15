@@ -1,37 +1,24 @@
 # Tana's Fairy Village — art assets
 
-Every file in this folder is **original artwork made for Tana's Bakery Shop**.
-It was written as SVG by code in `scripts/fairy-village-art/` (no third-party
-images, fonts, icons or asset packs are included, and no paid tool, AI image
-service or credit was used).
+All art in `painted/` is **original artwork made for Tana's Bakery Shop**, in a
+hand-painted storybook style (watercolour and gouache look).
 
-- Owner: Tana's Bakery Shop.
-- Cost: none.
-- Third-party assets: none. If one is ever added, list it here with its source
-  URL, author and licence (only CC0 / public domain, or a licence whose
-  conditions are met, are allowed).
-
-The owner's reference images were used only as mood guidance and are not part
-of this repository.
-
-## Regenerating
-
-```bash
-node scripts/fairy-village-art/build.mjs
-```
-
-The script reads zone positions and characters from
-`src/modules/village/domain/`, so the background paths always lead to the
-buildings' doors.
+- Made with: Higgsfield AI (model Seedream 5.5), on the owner's own existing
+  Plus plan. Only credits already in the account were used; nothing was bought.
+- Rights: under Higgsfield's terms the account owner owns the generated images,
+  commercial use allowed. Owner: Tana's Bakery Shop.
+- Characters and buildings are original designs. The owner's reference images
+  were used only as mood guidance and are not part of this repository.
+- Third-party assets: none.
+- Files were resized and converted to WebP for the web.
 
 ## Folders
 
 | Folder | Content |
 |---|---|
-| `backgrounds/` | The whole village (2400×1600): meadow, stone paths, waterfall, stream, plaza, trees and flowers |
-| `buildings/` | The ten buildings (400×400, ground point at 200,372) |
-| `characters/` | The eight agents (240×300, feet at 120,288) and their wings (300×220), animated separately |
-| `environment/` | Butterflies, firefly glow, swaying flowers and leaves for the ambient animation |
+| `painted/backgrounds/` | The whole village with its ten buildings (2720×1536), plus a wider 21:9 version and the first style test |
+| `painted/buildings/` | Each building alone, transparent background (side panel) |
+| `painted/characters/` | The eight agents, full body, transparent background |
 
-Animation is procedural in PixiJS (wing flaps, hovering, butterflies,
-fireflies, flowers, leaves), so no spritesheets are needed yet.
+Light and movement (fireflies, motes, glows, breathing) are drawn by code in
+PixiJS, so no spritesheets are needed.
