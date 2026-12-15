@@ -1,6 +1,5 @@
 import type { LocationId, VillageLocation } from "./types";
 
-const HOTSPOT = { rx: 140, ry: 120 };
 
 /**
  * The ten zones of Tana's Fairy Village (Master Prompt §5). Each one is a
@@ -14,8 +13,8 @@ export const VILLAGE_LOCATIONS: readonly VillageLocation[] = [
     department: "Dirección General",
     description: "Centro de coordinación y supervisión de toda la aldea.",
     erpLinks: [{ label: "Panel", href: "/dashboard" }],
-    position: { x: 1200, y: 300 },
-    hotspot: HOTSPOT,
+    position: { x: 1120, y: 270 },
+    hotspot: { rx: 220, ry: 200 },
   },
   {
     id: "sala-reuniones",
@@ -24,8 +23,8 @@ export const VILLAGE_LOCATIONS: readonly VillageLocation[] = [
     description:
       "Donde los agentes presentarán sus informes y planes de acción.",
     erpLinks: [],
-    position: { x: 1700, y: 430 },
-    hotspot: HOTSPOT,
+    position: { x: 964, y: 600 },
+    hotspot: { rx: 120, ry: 125 },
   },
   {
     id: "casa-administracion",
@@ -33,8 +32,8 @@ export const VILLAGE_LOCATIONS: readonly VillageLocation[] = [
     department: "Administración",
     description: "Documentos, agenda y coordinación de entregas.",
     erpLinks: [{ label: "Calendario", href: "/calendario" }],
-    position: { x: 2030, y: 760 },
-    hotspot: HOTSPOT,
+    position: { x: 1600, y: 510 },
+    hotspot: { rx: 180, ry: 240 },
   },
   {
     id: "tesoreria",
@@ -42,8 +41,8 @@ export const VILLAGE_LOCATIONS: readonly VillageLocation[] = [
     department: "Finanzas",
     description: "Ingresos, gastos, costos y rentabilidad.",
     erpLinks: [{ label: "Pedidos y pagos", href: "/pedidos" }],
-    position: { x: 1950, y: 1130 },
-    hotspot: HOTSPOT,
+    position: { x: 2280, y: 580 },
+    hotspot: { rx: 250, ry: 290 },
   },
   {
     id: "panaderia",
@@ -54,8 +53,8 @@ export const VILLAGE_LOCATIONS: readonly VillageLocation[] = [
       { label: "Producción", href: "/produccion" },
       { label: "Pedidos", href: "/pedidos" },
     ],
-    position: { x: 1560, y: 1360 },
-    hotspot: HOTSPOT,
+    position: { x: 2190, y: 1100 },
+    hotspot: { rx: 220, ry: 190 },
   },
   {
     id: "jardin",
@@ -63,8 +62,8 @@ export const VILLAGE_LOCATIONS: readonly VillageLocation[] = [
     department: "Inventario y Compras",
     description: "Ingredientes, existencias, compras y proveedores.",
     erpLinks: [],
-    position: { x: 1040, y: 1380 },
-    hotspot: HOTSPOT,
+    position: { x: 1120, y: 1220 },
+    hotspot: { rx: 320, ry: 180 },
   },
   {
     id: "estudio",
@@ -72,8 +71,8 @@ export const VILLAGE_LOCATIONS: readonly VillageLocation[] = [
     department: "Marketing",
     description: "Contenido, campañas y marketing.",
     erpLinks: [{ label: "Leads", href: "/leads" }],
-    position: { x: 600, y: 1220 },
-    hotspot: HOTSPOT,
+    position: { x: 480, y: 1120 },
+    hotspot: { rx: 250, ry: 170 },
   },
   {
     id: "casa-equipo",
@@ -81,8 +80,8 @@ export const VILLAGE_LOCATIONS: readonly VillageLocation[] = [
     department: "Recursos Humanos",
     description: "Horarios, asistencia y tareas del personal.",
     erpLinks: [],
-    position: { x: 420, y: 850 },
-    hotspot: HOTSPOT,
+    position: { x: 420, y: 780 },
+    hotspot: { rx: 270, ry: 140 },
   },
   {
     id: "mercado",
@@ -93,8 +92,8 @@ export const VILLAGE_LOCATIONS: readonly VillageLocation[] = [
       { label: "Clientes", href: "/clientes" },
       { label: "Cotizaciones", href: "/cotizaciones" },
     ],
-    position: { x: 690, y: 450 },
-    hotspot: HOTSPOT,
+    position: { x: 480, y: 465 },
+    hotspot: { rx: 230, ry: 115 },
   },
   {
     id: "plaza",
@@ -102,8 +101,8 @@ export const VILLAGE_LOCATIONS: readonly VillageLocation[] = [
     department: "Resumen general",
     description: "Resumen del día, noticias y notificaciones de la aldea.",
     erpLinks: [{ label: "Panel", href: "/dashboard" }],
-    position: { x: 1200, y: 830 },
-    hotspot: HOTSPOT,
+    position: { x: 1400, y: 880 },
+    hotspot: { rx: 270, ry: 105 },
   },
 ];
 

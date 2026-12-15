@@ -34,7 +34,7 @@ export const VILLAGE_CHARACTERS: readonly VillageCharacter[] = [
       "Cualquier acción fuera de sus herramientas autorizadas",
     ],
     home: "castillo",
-    spot: { x: 0, y: 0 },
+    spot: { x: 1380, y: 540 },
   },
   {
     id: "sofia",
@@ -58,7 +58,7 @@ export const VILLAGE_CHARACTERS: readonly VillageCharacter[] = [
       "Enviar mensajes a clientes",
     ],
     home: "mercado",
-    spot: { x: 0, y: 0 },
+    spot: { x: 680, y: 590 },
   },
   {
     id: "tomas",
@@ -77,7 +77,7 @@ export const VILLAGE_CHARACTERS: readonly VillageCharacter[] = [
       "Pagos, transferencias o movimientos bancarios (nunca los ejecuta)",
     ],
     home: "tesoreria",
-    spot: { x: 0, y: 0 },
+    spot: { x: 2110, y: 870 },
   },
   {
     id: "amelia",
@@ -94,7 +94,7 @@ export const VILLAGE_CHARACTERS: readonly VillageCharacter[] = [
     plannedTools: ["Leer pedidos confirmados", "Leer el tablero de producción"],
     requiresApproval: ["Cambiar recetas oficiales"],
     home: "panaderia",
-    spot: { x: 0, y: 0 },
+    spot: { x: 1940, y: 1250 },
   },
   {
     id: "mateo",
@@ -111,7 +111,7 @@ export const VILLAGE_CHARACTERS: readonly VillageCharacter[] = [
     plannedTools: ["Leer inventario (cuando el módulo esté en el código)"],
     requiresApproval: ["Confirmar compras o comprometer dinero"],
     home: "jardin",
-    spot: { x: 0, y: 0 },
+    spot: { x: 1450, y: 1380 },
   },
   {
     id: "luna",
@@ -131,7 +131,7 @@ export const VILLAGE_CHARACTERS: readonly VillageCharacter[] = [
       "Cambiar presupuestos de anuncios",
     ],
     home: "estudio",
-    spot: { x: 0, y: 0 },
+    spot: { x: 800, y: 1250 },
   },
   {
     id: "valentina",
@@ -150,7 +150,7 @@ export const VILLAGE_CHARACTERS: readonly VillageCharacter[] = [
       "Contratar, despedir, sancionar o cambiar salarios (nunca lo decide sola)",
     ],
     home: "casa-equipo",
-    spot: { x: 0, y: 0 },
+    spot: { x: 740, y: 850 },
   },
   {
     id: "marina",
@@ -167,7 +167,7 @@ export const VILLAGE_CHARACTERS: readonly VillageCharacter[] = [
     plannedTools: ["Leer el calendario de entregas"],
     requiresApproval: ["Enviar correos o invitaciones en tu nombre"],
     home: "casa-administracion",
-    spot: { x: 0, y: 0 },
+    spot: { x: 1770, y: 780 },
   },
 ];
 

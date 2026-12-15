@@ -32,10 +32,16 @@ const GLOW = 0xffe2a8;
 const SERIF = "Georgia, 'Iowan Old Style', 'Times New Roman', serif";
 
 /** Painted lanterns and lit windows that get a soft pulsing glow. */
-export const LANTERNS: Point[] = [];
+export const LANTERNS: Point[] = [
+  { x: 2136, y: 566 }, // treasury tree lanterns
+  { x: 2456, y: 586 },
+  { x: 2250, y: 690 }, // treasury door
+  { x: 2280, y: 1200 }, // bakery window
+  { x: 1600, y: 380 }, // archive house windows
+];
 
 /** How tall an agent stands on the village, in world pixels. */
-const CHARACTER_HEIGHT = 230;
+const CHARACTER_HEIGHT = 280;
 
 export interface VillageTextures {
   background: Texture;
