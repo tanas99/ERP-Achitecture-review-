@@ -22,7 +22,9 @@ const TONE: Record<AgentStatus, string> = {
 
 export function AgentStatusBadge({ status }: { status: AgentStatus }) {
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium ${TONE[status]}`}>
+    <span
+      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium ${TONE[status]}`}
+    >
       <span aria-hidden="true">{ICON[status]}</span>
       {STATUS_LABELS[status]}
     </span>

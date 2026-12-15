@@ -19,7 +19,10 @@ export function VillageListView({
   return (
     <ul className="grid gap-3 p-3 sm:grid-cols-2">
       {VILLAGE_LOCATIONS.map((l) => (
-        <li key={l.id} className="rounded-[var(--radius)] border border-border bg-card p-4">
+        <li
+          key={l.id}
+          className="rounded-[var(--radius)] border border-border bg-card p-4"
+        >
           <button
             type="button"
             onClick={() => onOpenLocation(l.id)}

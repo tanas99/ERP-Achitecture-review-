@@ -1,9 +1,11 @@
 import type { LocationId, VillageLocation } from "./types";
 
+const HOTSPOT = { rx: 140, ry: 120 };
+
 /**
- * The ten zones of Tana's Fairy Village (Master Prompt §5). Positions are on a
- * 2400×1600 world: the castle at the top, the plaza in the middle and the rest
- * of the village around it.
+ * The ten zones of Tana's Fairy Village (Master Prompt §5). Each one is a
+ * building painted into the village background (2720×1536): `position` is the
+ * centre of that painted building and `hotspot` the clickable area around it.
  */
 export const VILLAGE_LOCATIONS: readonly VillageLocation[] = [
   {
@@ -13,18 +15,17 @@ export const VILLAGE_LOCATIONS: readonly VillageLocation[] = [
     description: "Centro de coordinación y supervisión de toda la aldea.",
     erpLinks: [{ label: "Panel", href: "/dashboard" }],
     position: { x: 1200, y: 300 },
-    roof: "fucsia",
-    walls: "blanco",
+    hotspot: HOTSPOT,
   },
   {
     id: "sala-reuniones",
     name: "Sala de Reuniones Mágicas",
     department: "Coordinación",
-    description: "Donde los agentes presentarán sus informes y planes de acción.",
+    description:
+      "Donde los agentes presentarán sus informes y planes de acción.",
     erpLinks: [],
     position: { x: 1700, y: 430 },
-    roof: "amarillo",
-    walls: "blanco",
+    hotspot: HOTSPOT,
   },
   {
     id: "casa-administracion",
@@ -33,8 +34,7 @@ export const VILLAGE_LOCATIONS: readonly VillageLocation[] = [
     description: "Documentos, agenda y coordinación de entregas.",
     erpLinks: [{ label: "Calendario", href: "/calendario" }],
     position: { x: 2030, y: 760 },
-    roof: "oliva",
-    walls: "amarillo",
+    hotspot: HOTSPOT,
   },
   {
     id: "tesoreria",
@@ -43,8 +43,7 @@ export const VILLAGE_LOCATIONS: readonly VillageLocation[] = [
     description: "Ingresos, gastos, costos y rentabilidad.",
     erpLinks: [{ label: "Pedidos y pagos", href: "/pedidos" }],
     position: { x: 1950, y: 1130 },
-    roof: "naranja",
-    walls: "blanco",
+    hotspot: HOTSPOT,
   },
   {
     id: "panaderia",
@@ -56,8 +55,7 @@ export const VILLAGE_LOCATIONS: readonly VillageLocation[] = [
       { label: "Pedidos", href: "/pedidos" },
     ],
     position: { x: 1560, y: 1360 },
-    roof: "rosa",
-    walls: "amarillo",
+    hotspot: HOTSPOT,
   },
   {
     id: "jardin",
@@ -66,8 +64,7 @@ export const VILLAGE_LOCATIONS: readonly VillageLocation[] = [
     description: "Ingredientes, existencias, compras y proveedores.",
     erpLinks: [],
     position: { x: 1040, y: 1380 },
-    roof: "oliva",
-    walls: "blanco",
+    hotspot: HOTSPOT,
   },
   {
     id: "estudio",
@@ -76,8 +73,7 @@ export const VILLAGE_LOCATIONS: readonly VillageLocation[] = [
     description: "Contenido, campañas y marketing.",
     erpLinks: [{ label: "Leads", href: "/leads" }],
     position: { x: 600, y: 1220 },
-    roof: "fucsia",
-    walls: "amarillo",
+    hotspot: HOTSPOT,
   },
   {
     id: "casa-equipo",
@@ -86,8 +82,7 @@ export const VILLAGE_LOCATIONS: readonly VillageLocation[] = [
     description: "Horarios, asistencia y tareas del personal.",
     erpLinks: [],
     position: { x: 420, y: 850 },
-    roof: "naranja",
-    walls: "amarillo",
+    hotspot: HOTSPOT,
   },
   {
     id: "mercado",
@@ -99,8 +94,7 @@ export const VILLAGE_LOCATIONS: readonly VillageLocation[] = [
       { label: "Cotizaciones", href: "/cotizaciones" },
     ],
     position: { x: 690, y: 450 },
-    roof: "rosa",
-    walls: "blanco",
+    hotspot: HOTSPOT,
   },
   {
     id: "plaza",
@@ -109,8 +103,7 @@ export const VILLAGE_LOCATIONS: readonly VillageLocation[] = [
     description: "Resumen del día, noticias y notificaciones de la aldea.",
     erpLinks: [{ label: "Panel", href: "/dashboard" }],
     position: { x: 1200, y: 830 },
-    roof: "amarillo",
-    walls: "blanco",
+    hotspot: HOTSPOT,
   },
 ];
 
